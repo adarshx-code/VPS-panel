@@ -6,9 +6,30 @@ PID_FILE="$DIR/../logs/panel.pid"
 
 if [ -f "$PID_FILE" ]; then
     PID=$(cat "$PID_FILE")
-    kill $PID
-    rm "$PID_FILE"
-    echo "Personal VPS Panel (PID $PID) stopped."
+    if ps -p $PID > /dev/null; then
+        echo "Stopping Personal VPS Panel (PID $PID)..."
+        kill -15 $PID
+        
+        # Wait for graceful shutdown
+        for i in {1..5}; do
+            if ! ps -p $PID > /dev/null; then
+                break
+            fi
+            sleep 1
+        done
+        
+        # Force kill if still running
+        if ps -p $PID > /dev/null; then
+            echo "Process did not stop gracefully, force killing..."
+            kill -9 $PID
+        fi
+        
+        rm -f "$PID_FILE"
+        echo "Personal VPS Panel stopped."
+    else
+        echo "Process $PID not found. Cleaning up stale PID file."
+        rm -f "$PID_FILE"
+    fi
 else
     echo "VPS Panel is not running (PID file not found)."
 fi

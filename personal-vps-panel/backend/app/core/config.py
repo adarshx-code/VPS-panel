@@ -22,7 +22,10 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: str = os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:8000,http://localhost:8000")
     
     # File Manager
-    ALLOWED_ROOT_DIR: str = os.getenv("ALLOWED_ROOT_DIR", "/")
+    ALLOWED_ROOT_DIR: str = os.getenv(
+        "ALLOWED_ROOT_DIR", 
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "data")
+    )
 
     class Config:
         env_file = ".env"
