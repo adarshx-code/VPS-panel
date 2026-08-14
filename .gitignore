@@ -1,0 +1,36 @@
+# Environment variables and secrets
+.env
+*.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Node/JavaScript
+node_modules/
+dist/
+build/
+.next/
+
+# Logs and databases
+logs/
+*.log
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+*.bak
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
