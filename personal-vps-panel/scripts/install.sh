@@ -7,7 +7,7 @@ echo "Installing Personal VPS Panel dependencies..."
 if [ -n "$TERMUX_VERSION" ]; then
     echo "Detected Termux environment. Using pkg..."
     pkg update
-    pkg install -y python sqlite
+    pkg install -y python sqlite clang make libffi
     PYTHON_CMD="python"
 else
     echo "Detected Debian/Ubuntu environment. Using apt-get..."
