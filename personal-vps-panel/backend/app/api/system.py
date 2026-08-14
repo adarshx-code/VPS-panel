@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-import psutil
+import app.services.system_stats as psutil
 from app.api.deps import get_current_user
 import os
 import platform

@@ -1,5 +1,5 @@
 import subprocess
-import psutil
+import app.services.system_stats as system_stats
 import os
 import threading
 import time
@@ -143,12 +143,9 @@ class ProcessManager:
                     continue
 
                 # Process is running, gather stats
-                try:
-                    ps_proc = psutil.Process(process.pid)
-                    info.cpu_percent = ps_proc.cpu_percent()
-                    info.memory_mb = ps_proc.memory_info().rss / (1024 * 1024)
-                except psutil.NoSuchProcess:
-                    pass
+                cpu, mem = system_stats.get_process_stats(process.pid)
+                info.cpu_percent = cpu
+                info.memory_mb = mem
                     
             time.sleep(2)
 
